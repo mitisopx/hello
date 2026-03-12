@@ -1,4 +1,6 @@
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
+
+from app.auth import get_current_user
 
 app = FastAPI()
 
@@ -8,7 +10,7 @@ VERSION = "1.0.0"
 
 
 @app.get("/")
-def read_root():
+def read_root(user: dict = Depends(get_current_user)):
     return {"message": MESSAGE}
 
 
@@ -18,5 +20,5 @@ def health():
 
 
 @app.get("/version")
-def version():
+def version(user: dict = Depends(get_current_user)):
     return {"version": VERSION}
